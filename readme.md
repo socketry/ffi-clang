@@ -8,7 +8,7 @@ A light-weight wrapper for Ruby exposing [libclang](http://llvm.org/devmtg/2010-
 
 Add this line to your application's Gemfile:
 
-    gem 'ffi-clang'
+    gem "ffi-clang"
 
 And then execute:
 
