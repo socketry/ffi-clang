@@ -16,15 +16,15 @@ jobs:
       matrix:
         include:
           # Ubuntu - full Ruby matrix
-          - { os: ubuntu-latest, ruby: "3.2", experimental: false }
           - { os: ubuntu-latest, ruby: "3.3", experimental: false }
           - { os: ubuntu-latest, ruby: "3.4", experimental: false }
           - { os: ubuntu-latest, ruby: "4.0", experimental: false }
+          - { os: ubuntu-latest, ruby: "4.1", experimental: false }
           - { os: ubuntu-latest, ruby: "head", experimental: false }
           # macOS
-          - { os: macos-latest, ruby: "4.0", experimental: false }
+          - { os: macos-latest, ruby: "4.1", experimental: false }
           # Windows MinGW
-          - { os: windows-latest, ruby: "4.0", experimental: false }
+          - { os: windows-latest, ruby: "4.1", experimental: false }
           # Windows MSVC
           - { os: windows-latest, ruby: "mswin", experimental: false }
 
