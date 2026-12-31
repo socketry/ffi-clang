@@ -37,7 +37,7 @@ jobs:
 
     - name: Install LLVM and Clang (Ubuntu)
       if: runner.os == 'Linux'
-      run: sudo apt-get install -y llvm llvm-dev clang libclang1 libclang-dev
+      run: sudo apt-get update && sudo apt-get install -y llvm llvm-dev clang libclang-dev
 
     - name: Install LLVM and Clang (Windows MinGW)
       if: runner.os == 'Windows' && matrix.ruby != 'mswin'
