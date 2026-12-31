@@ -102,13 +102,8 @@ describe Diagnostic do
 		it "returns the category number" do
 			expect(diagnostic.category_id).to be_kind_of(Integer)
 			expect(diagnostic.category).to eq("Semantic Issue")
-			if FFI::Clang.platform == :mswin
-				expect(diagnostic.category_id).to eq(2)
-			elsif FFI::Clang.clang_version_string[/\d+/].to_i >= 19
-				expect(diagnostic.category_id).to eq(3)
-			else
-				expect(diagnostic.category_id).to eq(2)
-			end
+			# The number is internal to LLVM and changes between versions
+			expect(diagnostic.category_id).to be > 0
 		end
 	end
 end
