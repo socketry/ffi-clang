@@ -248,9 +248,10 @@ module FFI
 			end
 			
 			# Get the fully qualified name of this cursor.
+			# @parameter inline_namespaces [Boolean] Whether to include inline namespaces, for example `std::__1::vector` instead of `std::vector`.
 			# @returns [String | Nil] The qualified name, or `nil` for translation units.
 			# @raises [ArgumentError] If the semantic parent is invalid.
-			def qualified_name
+			def qualified_name(inline_namespaces: true)
 				if self.kind != :cursor_translation_unit
 					if self.semantic_parent.kind == :cursor_invalid_file
 						raise(ArgumentError, "Invalid semantic parent: #{self}")
@@ -259,9 +260,12 @@ module FFI
 					# These have empty spellings but are included in the semantic parent chain,
 					# which would otherwise produce invalid names like "::::ushort".
 					if self.kind == :cursor_linkage_spec
-						return self.semantic_parent.qualified_name
+						return self.semantic_parent.qualified_name(inline_namespaces: inline_namespaces)
 					end
-					result = self.semantic_parent.qualified_name
+					result = self.semantic_parent.qualified_name(inline_namespaces: inline_namespaces)
+					if !inline_namespaces && self.kind == :cursor_namespace && self.inline_namespace?
+						return result
+					end
 					result && !result.empty? ? "#{result}::#{self.spelling}" : self.spelling
 				end
 			end

@@ -52,6 +52,9 @@ extern int int_array_unknown[];
 namespace cv_outer {
   inline namespace cv_v1 {
     class Net {};
+    namespace detail {
+      class Layer {};
+    }
   }
 }
 cv_outer::Net cv_outer_net;

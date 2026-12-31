@@ -1276,6 +1276,36 @@ describe Cursor do
 		end
 	end
 	
+	describe "#qualified_name with inline namespaces" do
+		let(:net) do
+			find_matching(cursor_cxx) do |child, parent|
+				child.kind == :cursor_class_decl and child.spelling == "Net"
+			end
+		end
+		
+		let(:layer) do
+			find_matching(cursor_cxx) do |child, parent|
+				child.kind == :cursor_class_decl and child.spelling == "Layer"
+			end
+		end
+		
+		it "includes inline namespaces by default" do
+			expect(net.qualified_name).to eq("cv_outer::cv_v1::Net")
+		end
+		
+		it "can leave out inline namespaces" do
+			expect(net.qualified_name(inline_namespaces: false)).to eq("cv_outer::Net")
+		end
+		
+		it "keeps regular namespaces nested in an inline namespace" do
+			expect(layer.qualified_name(inline_namespaces: false)).to eq("cv_outer::detail::Layer")
+		end
+		
+		it "gives the enclosing name for the inline namespace itself" do
+			expect(net.semantic_parent.qualified_name(inline_namespaces: false)).to eq("cv_outer")
+		end
+	end
+	
 	describe "#qualified_name with linkage_spec" do
 		let(:cursor_linkage) do
 			Index.new.parse_translation_unit(fixture_path("linkage.hpp")).cursor
